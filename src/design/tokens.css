@@ -1,0 +1,107 @@
+/*
+ * THE STANDARD. — Design tokens
+ * One source of truth for colour, type, spacing rhythm and motion.
+ * Tailwind v4 reads @theme and exposes these as utilities (bg-obsidian, text-gold, font-display ...).
+ */
+
+@import '@fontsource/cormorant-garamond/300.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+@import 'tailwindcss';
+
+@theme {
+  /* Palette */
+  --color-obsidian: #0c0f14; /* primary background */
+  --color-navy: #141b24; /* secondary surfaces */
+  --color-ivory: #f1eee8; /* primary text */
+  --color-gold: #c2ab84; /* sparse accents, selected states */
+  --color-mute: #89919d; /* secondary text */
+
+  /* Derived, never decorative */
+  --color-line: rgb(241 238 232 / 0.09); /* fine separators */
+  --color-line-strong: rgb(241 238 232 / 0.18);
+  --color-faint: rgb(137 145 157 / 0.55); /* tertiary text, empty states */
+  --color-veil: rgb(12 15 20 / 0.78); /* modal backdrop */
+  --color-gold-soft: rgb(194 171 132 / 0.16);
+  --color-gold-faint: rgb(194 171 132 / 0.08);
+  --color-caution: #c99a8f; /* destructive confirmations only */
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Cormorant', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale (rem) — editorial contrast between display and interface sizes */
+  --text-eyebrow: 0.6875rem; /* 11px small caps labels */
+  --text-eyebrow--letter-spacing: 0.22em;
+  --text-meta: 0.8125rem; /* 13px secondary */
+  --text-body: 0.9375rem; /* 15px interface */
+  --text-lead: 1.375rem; /* 22px serif lead */
+  --text-title: 2rem; /* 32px serif section title */
+  --text-hero: 2.75rem; /* 44px serif hero */
+
+  /* Tracking */
+  --tracking-wordmark: 0.42em;
+  --tracking-eyebrow: 0.22em;
+
+  /* Radii — restrained */
+  --radius-hair: 2px;
+  --radius-soft: 6px;
+
+  /* Easing */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-quiet: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Breakpoint used for the desktop layout */
+  --breakpoint-md: 48rem;
+}
+
+:root {
+  /* Layout rhythm: 4px base, sections breathe at 56–80px */
+  --measure: 38rem; /* editorial column width */
+  --gutter: 1.5rem;
+  --section-gap: 3.5rem;
+  --nav-height: 4rem;
+
+  /* Motion durations (mirrored in src/design/motion.ts) */
+  --duration-fast: 200ms;
+  --duration-base: 280ms;
+  --duration-slow: 350ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  color-scheme: dark;
+}
+
+/*
+ * Burgundy — chosen in Preferences. The same roles with warmer values:
+ * deep wine surfaces, blush ivory text, rose-gold accents, softer corners and italic display type.
+ */
+html[data-theme='burgundy'] {
+  --color-obsidian: #2a0f17;
+  --color-navy: #3a1621;
+  --color-ivory: #f6ecea;
+  --color-gold: #e2b4a2;
+  --color-mute: #b8959c;
+  --color-line: rgb(246 236 234 / 0.1);
+  --color-line-strong: rgb(246 236 234 / 0.2);
+  --color-faint: rgb(184 149 156 / 0.62);
+  --color-veil: rgb(30 9 15 / 0.8);
+  --color-gold-soft: rgb(226 180 162 / 0.18);
+  --color-gold-faint: rgb(226 180 162 / 0.1);
+  --color-caution: #f0a596;
+  --radius-hair: 10px;
+  --radius-soft: 14px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2.5rem;
+    --section-gap: 4.5rem;
+  }
+}

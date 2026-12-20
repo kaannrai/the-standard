@@ -1,0 +1,159 @@
+@import './design/tokens.css';
+
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    font-feature-settings: 'cv11', 'ss01';
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Burgundy theme: a faint warm light from the top of the page. */
+  html[data-theme='burgundy'] body {
+    background:
+      radial-gradient(130% 55% at 50% -8%, rgb(122 30 54 / 0.5), transparent 72%) no-repeat,
+      var(--color-obsidian);
+  }
+
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-ivory);
+  }
+
+  button {
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Visible, refined focus for keyboard users only */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 4px;
+    border-radius: var(--radius-hair);
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+@layer components {
+  /* Small caps label above sections */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-mute);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: var(--tracking-wordmark);
+    text-transform: uppercase;
+    /* Optical correction: trailing tracking after the final period */
+    margin-right: calc(var(--tracking-wordmark) * -1);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Burgundy theme: italic display type for a softer, more personal voice. */
+  html[data-theme='burgundy'] .display {
+    font-style: italic;
+    letter-spacing: 0;
+  }
+
+  .numeric {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum', 'lnum';
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+    border: 0;
+  }
+
+  .column {
+    width: 100%;
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-inline: calc(var(--gutter) + var(--safe-left)) calc(var(--gutter) + var(--safe-right));
+  }
+
+  /* Hairline underline text field */
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line-strong);
+    border-radius: 0;
+    padding: 0.55rem 0;
+    font-size: 1rem; /* 16px prevents iOS focus zoom */
+    transition: border-color var(--duration-base) var(--ease-quiet);
+  }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+  .field:focus {
+    border-bottom-color: var(--color-gold);
+  }
+  .field:focus-visible {
+    outline: none;
+  }
+}
+
+/* Reduced motion: honour the device setting and the in-app preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
