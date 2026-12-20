@@ -11,7 +11,6 @@ export const tr: Strings = {
   },
   welcome: {
     continue: 'Devam et',
-    skipHint: 'Devam etmek için dokun',
   },
   nav: {
     today: 'Bugün',

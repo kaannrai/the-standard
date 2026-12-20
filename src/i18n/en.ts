@@ -9,7 +9,6 @@ export const en = {
   },
   welcome: {
     continue: 'Continue',
-    skipHint: 'Tap anywhere to continue',
   },
   nav: {
     today: 'Today',

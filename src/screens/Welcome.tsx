@@ -79,22 +79,18 @@ export function Welcome({ onDone, reduced }: { onDone: () => void; reduced: bool
         </motion.p>
       </div>
 
-      <motion.button
+      {/* No visible hint: a tap, click or key skips, and the welcome moves on by itself. Kept for screen readers and keyboards. */}
+      <button
         ref={continueRef}
         type="button"
         onClick={(e) => {
           e.stopPropagation();
           finish();
         }}
-        className="eyebrow absolute inset-x-0 mx-auto min-h-11 w-max px-4 text-faint transition-colors hover:text-mute"
-        style={{ bottom: 'calc(2.5rem + var(--safe-bottom))' }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: reduced ? 0.2 : 1.6, duration: duration.slow }}
-        aria-label={t.welcome.continue}
+        className="sr-only"
       >
-        {t.welcome.skipHint}
-      </motion.button>
+        {t.welcome.continue}
+      </button>
     </motion.div>
   );
 }
