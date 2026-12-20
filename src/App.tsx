@@ -20,10 +20,16 @@ function routeFromHash(): Route {
   return ROUTES.includes(r) ? r : 'today';
 }
 
+/** The welcome plays on every opening, unless turned off in Preferences. */
 function shouldWelcome(): boolean {
-  const { data, today } = getSnapshot();
-  return data.preferences.welcomeAnimation && data.meta.lastWelcomeOn !== today;
+  return getSnapshot().data.preferences.welcomeAnimation;
 }
+
+/**
+ * An installed app often resumes from memory instead of reopening.
+ * Returning after this long counts as a new opening; a quick switch away and back does not.
+ */
+const RESUME_AS_OPENING_MS = 10 * 60_000;
 
 export function App() {
   const t = useT();
@@ -40,21 +46,23 @@ export function App() {
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Record the welcome as soon as it is shown, so later openings the same day go straight to Today.
+  // Local date rollover (checked every 30 s and on resume), and the welcome again after a long time away.
   useEffect(() => {
-    if (welcome) actions.markWelcomed(getSnapshot().today);
-  }, [welcome]);
-
-  // Local date rollover: while open (checked every 30 s) and on resume from the background.
-  useEffect(() => {
-    const check = (resumed: boolean) => {
+    let hiddenAt: number | null = null;
+    const checkDate = () => {
       const key = todayKey();
-      if (key === getSnapshot().today) return;
-      actions.setToday(key);
-      if (resumed && shouldWelcome()) setWelcome(true);
+      if (key !== getSnapshot().today) actions.setToday(key);
     };
-    const interval = window.setInterval(() => check(false), 30_000);
-    const onVisible = () => document.visibilityState === 'visible' && check(true);
+    const interval = window.setInterval(checkDate, 30_000);
+    const onVisible = () => {
+      if (document.visibilityState === 'hidden') {
+        hiddenAt = Date.now();
+        return;
+      }
+      checkDate();
+      if (hiddenAt !== null && Date.now() - hiddenAt >= RESUME_AS_OPENING_MS && shouldWelcome()) setWelcome(true);
+      hiddenAt = null;
+    };
     document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('focus', onVisible);
     return () => {

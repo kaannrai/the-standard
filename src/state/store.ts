@@ -93,10 +93,6 @@ export const actions = {
     update((d) => ({ ...d, preferences: { ...d.preferences, ...patch } }));
   },
 
-  markWelcomed(date: DateKey) {
-    update((d) => (d.meta.lastWelcomeOn === date ? d : { ...d, meta: { ...d.meta, lastWelcomeOn: date } }));
-  },
-
   /* ---------------- Rituals: daily completion ---------------- */
 
   toggleRitual(date: DateKey, routineId: string) {

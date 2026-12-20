@@ -138,7 +138,7 @@ export interface AppData {
   challenges: Challenge[];
   meta: {
     createdAt: string;
-    /** Local date on which the full welcome sequence last played. */
+    /** No longer updated (the welcome now plays on every opening); kept so older backups stay valid. */
     lastWelcomeOn: DateKey | null;
   };
 }

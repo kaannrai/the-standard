@@ -34,7 +34,7 @@ The product should feel like entering a private first-class lounge, not opening 
 - 18:00–21:59: `Good evening, Kaan.`
 - 22:00–04:59: `Welcome back, Kaan.`
 - Show the `THE STANDARD.` wordmark, greeting, date, and a short welcoming thought.
-- The full, skippable welcome sequence plays only on the first opening of each local calendar day. Transition automatically into Today; subsequent openings go directly to Today without delay.
+- The full, skippable welcome sequence plays on every opening of the app (changed at the user's request; it used to play only on the first opening of each day). Returning after at least 10 minutes in the background counts as an opening, because an installed app often resumes instead of reloading; a quick switch away and back does not. It transitions automatically into Today and can be turned off in Preferences. No visible "tap to continue" hint.
 - The welcome must be elegant, brief, and non-blocking. Respect reduced-motion settings and the user's animation preference.
 
 ### Today — default screen
@@ -126,7 +126,7 @@ Use controlled fades, subtle vertical movement, smooth active indicators, and de
 
 Before declaring a relevant task complete, verify the applicable behavior:
 
-- First opening shows the correct greeting; subsequent same-day openings reach Today directly.
+- Every opening shows the correct greeting, then reaches Today on its own; a short switch away and back does not replay it.
 - Daily perspective remains stable after reload; the three morning questions are the same every day.
 - Morning answers can be skipped and saved answers persist.
 - A scheduled routine can be checked and unchecked in one interaction; completion survives reload.

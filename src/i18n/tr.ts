@@ -178,7 +178,7 @@ export const tr: Strings = {
     themeObsidian: 'Obsidyen',
     themeBurgundy: 'Bordo',
     welcome: 'Karşılama',
-    welcomeHint: 'Her günün ilk açılışında kısa bir selamlama.',
+    welcomeHint: 'Uygulamayı her açtığında kısa bir selamlama.',
     reduceMotion: 'Hareketi azalt',
     reduceMotionHint: 'Hareketi en aza indir. Cihaz ayarın her zaman dikkate alınır.',
     data: 'Verilerin',

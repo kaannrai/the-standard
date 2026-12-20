@@ -176,7 +176,7 @@ export const en = {
     themeObsidian: 'Obsidian',
     themeBurgundy: 'Burgundy',
     welcome: 'Welcome sequence',
-    welcomeHint: 'A brief greeting on your first visit each day.',
+    welcomeHint: 'A brief greeting each time you open the app.',
     reduceMotion: 'Reduce motion',
     reduceMotionHint: 'Keep movement to a minimum. Your device setting is always respected.',
     data: 'Your data',
