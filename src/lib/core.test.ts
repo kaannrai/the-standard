@@ -175,6 +175,18 @@ describe('backup validation', () => {
       expect(res.data.tasks).toHaveLength(1);
     }
   });
+
+  it('asks for a name only on a fresh device, never for data saved before the question existed', () => {
+    const fresh = createEmptyData();
+    expect(fresh.meta.namePrompted).toBe(false);
+    expect(fresh.preferences.displayName).toBe('');
+
+    const { namePrompted: _, ...legacyMeta } = fresh.meta;
+    const legacy = { ...fresh, preferences: { ...fresh.preferences, displayName: 'Kaan' }, meta: legacyMeta };
+    const res = validateData(JSON.stringify(legacy));
+    expect(res.ok && res.data.meta.namePrompted).toBe(true);
+    expect(res.ok && res.data.preferences.displayName).toBe('Kaan');
+  });
 });
 
 describe('challenges', () => {

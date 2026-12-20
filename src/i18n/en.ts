@@ -10,6 +10,11 @@ export const en = {
   welcome: {
     continue: 'Continue',
   },
+  namePrompt: {
+    title: 'How shall we address you?',
+    placeholder: 'Your name',
+    hint: 'You can change this later in Preferences.',
+  },
   nav: {
     today: 'Today',
     rituals: 'Rituals',

@@ -140,11 +140,14 @@ export interface AppData {
     createdAt: string;
     /** No longer updated (the welcome now plays on every opening); kept so older backups stay valid. */
     lastWelcomeOn: DateKey | null;
+    /** True once the first-opening name question has been shown (answered or left empty). */
+    namePrompted: boolean;
   };
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
-  displayName: 'Kaan',
+  /** Empty until chosen on first opening; the greeting then has no name. */
+  displayName: '',
   language: 'en',
   welcomeAnimation: true,
   reduceMotion: false,
@@ -160,7 +163,7 @@ export function createEmptyData(now: Date = new Date()): AppData {
     days: {},
     tasks: [],
     challenges: [],
-    meta: { createdAt: now.toISOString(), lastWelcomeOn: null },
+    meta: { createdAt: now.toISOString(), lastWelcomeOn: null, namePrompted: false },
   };
 }
 

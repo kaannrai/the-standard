@@ -12,6 +12,11 @@ export const tr: Strings = {
   welcome: {
     continue: 'Devam et',
   },
+  namePrompt: {
+    title: 'Sana nasıl hitap edelim?',
+    placeholder: 'Adın',
+    hint: 'Bunu daha sonra Tercihler’den değiştirebilirsin.',
+  },
   nav: {
     today: 'Bugün',
     rituals: 'Ritüeller',

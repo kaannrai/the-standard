@@ -28,7 +28,8 @@ The product should feel like entering a private first-class lounge, not opening 
 
 ### Welcome
 
-- Use the device's local time and a configurable display name (initially Kaan).
+- Use the device's local time and a configurable display name (Kaan for the owner).
+- First opening on a device (approved addition, so the app can be shared with friends): one quiet screen asks `How shall we address you?` / `Sana nasıl hitap edelim?` before the welcome. It is asked once per device and never again; leaving it empty is fine and the greeting then has no name (`Good evening.`). The name can be changed in Preferences. Data saved before this screen existed is never asked.
 - 05:00–11:59: `Good morning, Kaan.`
 - 12:00–17:59: `Good afternoon, Kaan.`
 - 18:00–21:59: `Good evening, Kaan.`

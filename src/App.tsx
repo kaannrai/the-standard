@@ -9,6 +9,7 @@ import { Journey } from './screens/Journey';
 import { Preferences } from './screens/Preferences';
 import { Rituals } from './screens/Rituals';
 import { Today } from './screens/Today';
+import { NamePrompt } from './screens/NamePrompt';
 import { Welcome } from './screens/Welcome';
 import { applyTheme } from './design/theme';
 import { requestPersistence } from './state/storage';
@@ -42,7 +43,9 @@ export function App() {
   const reduced = reducePref || systemReduced;
 
   const [route, setRoute] = useState<Route>(routeFromHash);
-  const [welcome, setWelcome] = useState(shouldWelcome);
+  // First opening on this device: ask for a name once, then play the welcome.
+  const [askName, setAskName] = useState(() => !getSnapshot().data.meta.namePrompted);
+  const [welcome, setWelcome] = useState(() => !askName && shouldWelcome());
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -60,7 +63,8 @@ export function App() {
         return;
       }
       checkDate();
-      if (hiddenAt !== null && Date.now() - hiddenAt >= RESUME_AS_OPENING_MS && shouldWelcome()) setWelcome(true);
+      const away = hiddenAt !== null && Date.now() - hiddenAt >= RESUME_AS_OPENING_MS;
+      if (away && getSnapshot().data.meta.namePrompted && shouldWelcome()) setWelcome(true);
       hiddenAt = null;
     };
     document.addEventListener('visibilitychange', onVisible);
@@ -89,7 +93,7 @@ export function App() {
   }, [language, reducePref]);
 
   useEffect(() => {
-    document.title = route === 'today' && welcome ? 'THE STANDARD.' : `${t.titles[route]} · THE STANDARD.`;
+    document.title = route === 'today' && (welcome || askName) ? 'THE STANDARD.' : `${t.titles[route]} · THE STANDARD.`;
   }, [route, t, welcome]);
 
   // Persistent problems surface as a notice.
@@ -145,7 +149,20 @@ export function App() {
         }}
       />
 
-      <AnimatePresence>{welcome ? <Welcome key="welcome" reduced={reduced} onDone={() => setWelcome(false)} /> : null}</AnimatePresence>
+      <AnimatePresence>
+        {askName ? (
+          <NamePrompt
+            key="name"
+            reduced={reduced}
+            onDone={() => {
+              setAskName(false);
+              setWelcome(shouldWelcome());
+            }}
+          />
+        ) : welcome ? (
+          <Welcome key="welcome" reduced={reduced} onDone={() => setWelcome(false)} />
+        ) : null}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

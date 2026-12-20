@@ -93,6 +93,15 @@ export const actions = {
     update((d) => ({ ...d, preferences: { ...d.preferences, ...patch } }));
   },
 
+  /** First opening: keep the chosen name (may be empty) and never ask again on this device. */
+  completeNamePrompt(name: string) {
+    update((d) => ({
+      ...d,
+      preferences: { ...d.preferences, displayName: name.trim().slice(0, 40) },
+      meta: { ...d.meta, namePrompted: true },
+    }));
+  },
+
   /* ---------------- Rituals: daily completion ---------------- */
 
   toggleRitual(date: DateKey, routineId: string) {

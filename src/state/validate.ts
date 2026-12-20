@@ -235,6 +235,8 @@ export function validateData(input: unknown): ValidationResult {
       meta: {
         createdAt: isoOrNull(meta.createdAt) ?? new Date().toISOString(),
         lastWelcomeOn: isDateKey(meta.lastWelcomeOn) ? meta.lastWelcomeOn : null,
+        // Data from before the name question existed was already set up: never ask again.
+        namePrompted: typeof meta.namePrompted === 'boolean' ? meta.namePrompted : true,
       },
     },
   };
